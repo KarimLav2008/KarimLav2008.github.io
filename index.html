@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediConnect - Tu Salud en un Click</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Header y Navegación */
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 150px 2rem 100px;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+        }
+
+        .cta-button {
+            background: white;
+            color: #667eea;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: transform 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .cta-button:hover {
+            transform: scale(1.05);
+        }
+
+        /* Secciones */
+        section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 2rem;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            color: #667eea;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        /* Features */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .feature-card {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Acerca de Nosotros */
+        .about-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .value-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 2rem;
+            border-radius: 10px;
+        }
+
+        .team {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .team-member {
+            text-align: center;
+            padding: 1.5rem;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .team-avatar {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+        }
+
+        /* Blog */
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .blog-post {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .blog-post:hover {
+            transform: translateY(-5px);
+        }
+
+        .blog-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: white;
+        }
+
+        .blog-content {
+            padding: 1.5rem;
+        }
+
+        .blog-date {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Contacto */
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+
+        .contact-form {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: start;
+            gap: 1rem;
+        }
+
+        .info-icon {
+            font-size: 2rem;
+            color: #667eea;
+        }
+
+        /* Footer */
+        footer {
+            background: #2d3748;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .nav-links {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">🏥 Tu Medico en linea</div>
+            <ul class="nav-links">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#nosotros">Nosotros</a></li>
+                <li><a href="#producto">Producto</a></li>
+                <li><a href="#blog">Blog</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero">
+        <h1>Tu Salud al Alcance de un Click</h1>
+        <p>Consultas médicas en línea, medicinas a domicilio y atención especializada las 24 horas</p>
+        <a href="#producto" class="cta-button">Descubre Más</a>
+    </section>
+
+    <!-- Features Overview -->
+    <section>
+        <div class="features">
+            <div class="feature-card">
+                <div class="feature-icon">💊</div>
+                <h3>Compra de Medicinas</h3>
+                <p>Accede a un amplio catálogo de medicamentos con entrega rápida a tu domicilio</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">👨‍⚕️</div>
+                <h3>Consultas en Línea</h3>
+                <p>Conéctate con médicos generales y especialistas desde la comodidad de tu hogar</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📱</div>
+                <h3>Disponible 24/7</h3>
+                <p>Atención médica cuando la necesites, cualquier día a cualquier hora</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Acerca de Nosotros -->
+    <section id="nosotros">
+        <h2>Acerca de Nosotros</h2>
+        <p style="text-align: center; max-width: 800px; margin: 0 auto 3rem;">
+            Somos una empresa comprometida con democratizar el acceso a la salud mediante la tecnología, 
+            brindando servicios médicos de calidad accesibles para todos.
+        </p>
+
+        <div class="about-content">
+            <div class="value-card">
+                <h3>🎯 Misión</h3>
+                <p>Facilitar el acceso a servicios de salud de calidad mediante una plataforma digital integral que conecte pacientes con profesionales médicos y medicamentos, mejorando la calidad de vida de nuestros usuarios.</p>
+            </div>
+            <div class="value-card">
+                <h3>👁️ Visión</h3>
+                <p>Ser la plataforma líder en telemedicina y servicios farmacéuticos en línea, reconocida por nuestra innovación, confiabilidad y compromiso con la salud de las comunidades que servimos.</p>
+            </div>
+            <div class="value-card">
+                <h3>💎 Valores</h3>
+                <p><strong>Compromiso:</strong> Con la salud y bienestar de nuestros usuarios<br>
+                <strong>Innovación:</strong> Constante mejora de nuestros servicios<br>
+                <strong>Confianza:</strong> Profesionales certificados y medicamentos verificados<br>
+                <strong>Accesibilidad:</strong> Salud al alcance de todos</p>
+            </div>
+        </div>
+
+        <h3 style="text-align: center; margin-top: 4rem; font-size: 2rem; color: #667eea;">Nuestro Equipo</h3>
+        <div class="team">
+            <div class="team-member">
+                <div class="team-avatar">👨‍💼</div>
+                <h4>Dylan Ibarra</h4>
+                <p>CEO & Fundador</p>
+                <p style="font-size: 0.9rem; color: #666; margin-top: 0.5rem;">Médico cirujano con 15 años de experiencia en salud digital</p>
+            </div>
+            <div class="team-member">
+                <div class="team-avatar">👨‍💼</div>
+                <h4>Daniel Correa</h4>
+                <p>Gerente de Marketing</p>
+                <p style="font-size: 0.9rem; color: #666; margin-top: 0.5rem;">Experto en Marketing y gestión</p>
+            </div>
+            <div class="team-member">
+                <div class="team-avatar">👩‍💻</div>
+                <h4>Cristina Hernandez</h4>
+                <p>CTO</p>
+                <p style="font-size: 0.9rem; color: #666; margin-top: 0.5rem;">Ingeniera en software especializada en aplicaciones de salud</p>
+            </div>
+            <div class="team-member">
+                <div class="team-avatar">👨‍⚕️</div>
+                <h4>Karim Lavariega</h4>
+                <p>Director Médico</p>
+                <p style="font-size: 0.9rem; color: #666; margin-top: 0.5rem;">Especialista en medicina interna y telemedicina</p>
+            </div>
+            <div class="team-member">
+                <div class="team-avatar">👩‍💼</div>
+                <h4>Andrea Conde</h4>
+                <p>Directora de Operaciones</p>
+                <p style="font-size: 0.9rem; color: #666; margin-top: 0.5rem;">Experta en logística farmacéutica y atención al cliente</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Producto -->
+    <section id="producto" style="background: #f8f9fa;">
+        <h2>Nuestro Producto: MediExpress App</h2>
+        <p style="text-align: center; max-width: 800px; margin: 0 auto 3rem; font-size: 1.1rem;">
+            Una aplicación integral que revoluciona la forma en que accedes a servicios de salud
+        </p>
+
+        <div class="features">
+            <div class="feature-card" style="background: white;">
+                <div class="feature-icon">🛒</div>
+                <h3>Farmacia en Línea</h3>
+                <p><strong>Catálogo Completo:</strong> Miles de medicamentos disponibles</p>
+                <p><strong>Entrega Rápida:</strong> Recibe tus medicinas en menos de 2 horas</p>
+                <p><strong>Precios Competitivos:</strong> Descuentos especiales para suscriptores</p>
+                <p><strong>Recetas Digitales:</strong> Sube tu receta y compra fácilmente</p>
+            </div>
+
+            <div class="feature-card" style="background: white;">
+                <div class="feature-icon">🩺</div>
+                <h3>Consultas Médicas</h3>
+                <p><strong>Médicos Generales:</strong> Atención inmediata para consultas generales</p>
+                <p><strong>Especialistas:</strong> Acceso a más de 30 especialidades médicas</p>
+                <p><strong>Videollamadas HD:</strong> Consultas por video en tiempo real</p>
+                <p><strong>Historial Médico:</strong> Toda tu información en un solo lugar</p>
+            </div>
+
+            <div class="feature-card" style="background: white;">
+                <div class="feature-icon">⚡</div>
+                <h3>Características Adicionales</h3>
+                <p><strong>Chat 24/7:</strong> Soporte médico siempre disponible</p>
+                <p><strong>Recordatorios:</strong> Notificaciones para tus medicamentos</p>
+                <p><strong>Seguimiento:</strong> Monitorea tu tratamiento</p>
+                <p><strong>Pagos Seguros:</strong> Múltiples métodos de pago</p>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 3rem;">
+            <a href="#contacto" class="cta-button">Solicita una Demo</a>
+        </div>
+    </section>
+
+    <!-- Blog -->
+    <section id="blog">
+        <h2>Blog de Salud</h2>
+        <div class="blog-grid">
+            <div class="blog-post">
+                <div class="blog-image">📝</div>
+                <div class="blog-content">
+                    <p class="blog-date">5 de Diciembre, 2025</p>
+                    <h3>¿Cómo funcionan las consultas médicas en línea?</h3>
+                    <p>Descubre el proceso completo de nuestras teleconsultas y cómo puedes obtener atención médica profesional desde casa.</p>
+                </div>
+            </div>
+
+            <div class="blog-post">
+                <div class="blog-image">💊</div>
+                <div class="blog-content">
+                    <p class="blog-date">3 de Diciembre, 2025</p>
+                    <h3>Guía para comprar medicamentos en línea de forma segura</h3>
+                    <p>Conoce los aspectos importantes al adquirir medicamentos por internet y cómo verificar que sean auténticos.</p>
+                </div>
+            </div>
+
+            <div class="blog-post">
+                <div class="blog-image">🏥</div>
+                <div class="blog-content">
+                    <p class="blog-date">1 de Diciembre, 2025</p>
+                    <h3>10 razones para usar telemedicina</h3>
+                    <p>Explora los beneficios de las consultas médicas virtuales y por qué cada vez más personas las prefieren.</p>
+                </div>
+            </div>
+
+            <div class="blog-post">
+                <div class="blog-image">❤️</div>
+                <div class="blog-content">
+                    <p class="blog-date">28 de Noviembre, 2025</p>
+                    <h3>Consejos para mantener un estilo de vida saludable</h3>
+                    <p>Recomendaciones prácticas de nuestros médicos para mejorar tu salud física y mental día a día.</p>
+                </div>
+            </div>
+
+            <div class="blog-post">
+                <div class="blog-image">👶</div>
+                <div class="blog-content">
+                    <p class="blog-date">25 de Noviembre, 2025</p>
+                    <h3>Salud infantil: Vacunas y controles periódicos</h3>
+                    <p>Todo lo que necesitas saber sobre el calendario de vacunación y los chequeos médicos para tus hijos.</p>
+                </div>
+            </div>
+
+            <div class="blog-post">
+                <div class="blog-image">🧠</div>
+                <div class="blog-content">
+                    <p class="blog-date">22 de Noviembre, 2025</p>
+                    <h3>Salud mental: La importancia de hablar con un profesional</h3>
+                    <p>Desmitificamos las consultas psicológicas y explicamos cómo pueden ayudarte a mejorar tu bienestar.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacto -->
+    <section id="contacto" style="background: #f8f9fa;">
+        <h2>Contáctanos</h2>
+        <p style="text-align: center; margin-bottom: 3rem;">Estamos aquí para ayudarte. Envíanos un mensaje y te responderemos pronto.</p>
+        
+        <div class="contact-container">
+            <div class="contact-form">
+                <h3 style="margin-bottom: 1.5rem; color: #667eea;">Envíanos un Mensaje</h3>
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label>Nombre Completo</label>
+                        <input type="text" placeholder="Tu nombre" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Correo Electrónico</label>
+                        <input type="email" placeholder="tu@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Teléfono</label>
+                        <input type="tel" placeholder="(55) 1234-5678">
+                    </div>
+                    <div class="form-group">
+                        <label>Mensaje</label>
+                        <textarea placeholder="¿En qué podemos ayudarte?" required></textarea>
+                    </div>
+                    <button type="submit" class="cta-button" style="width: 100%;">Enviar Mensaje</button>
+                </form>
+            </div>
+
+            <div class="contact-info">
+                <div class="info-item">
+                    <div class="info-icon">📧</div>
+                    <div>
+                        <h4>Email</h4>
+                        <p>MediExpress@Tumedicoenlinea.com<br>soporte@Tumedicoenlinea.com</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="info-icon">📱</div>
+                    <div>
+                        <h4>Teléfono</h4>
+                        <p>+52 (55) 1234-5678<br>Lunes a Domingo: 24/7</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="info-icon">📍</div>
+                    <div>
+                        <h4>Dirección</h4>
+                        <p>Av. Reforma 123, Piso 10<br>Ciudad de México, CDMX 06600<br>México</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="info-icon">🌐</div>
+                    <div>
+                        <h4>Redes Sociales</h4>
+                        <p>Facebook: @MediExpress<br>Instagram: @MediExpress_mx<br>Twitter: @MediExpressMX</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 MediConnect. Todos los derechos reservados.</p>
+        <p style="margin-top: 0.5rem; font-size: 0.9rem;">Tu salud es nuestra prioridad</p>
+    </footer>
+
+    <script>
+        // Smooth scrolling para los enlaces de navegación
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Manejo del formulario de contacto
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('¡Gracias por tu mensaje! Te contactaremos pronto.');
+            this.reset();
+        });
+    </script>
+</body>
+</html>
